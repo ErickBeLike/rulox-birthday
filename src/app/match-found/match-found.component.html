@@ -1,0 +1,47 @@
+<div class="overlay-backdrop">
+  
+  <div class="match-container" *ngIf="!showResult">
+    
+    <div class="header-section">
+      <div class="main-title">FELIZ CUMPLEAÑOS</div>
+      <div class="sub-title">Summoner's Rift • 5v5 • Blind Pick</div>
+    </div>
+
+    <div class="circle-wrapper">
+      <svg class="progress-ring" width="600" height="600">
+        <circle class="progress-ring__background" stroke="rgba(0,0,0,0.5)" stroke-width="16" fill="transparent" r="280" cx="300" cy="300"/>
+        <circle class="progress-ring__circle" stroke="#0acbe6" stroke-width="16" fill="transparent" r="280" cx="300" cy="300"/>
+      </svg>
+      <div class="inner-icon">
+        <img src="images/cosolol.png" alt="Birthday Gift">
+      </div>
+      <div class="found-text">CUMPLEAÑERO ENCONTRADO</div>
+    </div>
+
+    <div class="actions">
+      <button class="accept-btn" (click)="accept()">ACEPTAR!</button>
+      <div class="timer-text">{{ timer }}</div>
+      <button class="decline-btn" (click)="decline()">DECLINE</button>
+    </div>
+
+  </div>
+
+  <div class="result-modal" *ngIf="showResult" [ngClass]="{'is-timeout': isTimeoutMessage}">
+    <div class="hextech-frame">
+      <div class="modal-header">
+        <img src="images/cosoregalo.png" class="header-icon" *ngIf="!isTimeoutMessage">
+         <span class="warning-icon" *ngIf="isTimeoutMessage">⚠️</span>
+        <h2>{{ resultTitle }}</h2>
+      </div>
+      
+      <div class="modal-body">
+        <p>{{ resultText }}</p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="continue-btn" (click)="finishFlow()">CONTINUAR</button>
+      </div>
+    </div>
+  </div>
+
+</div>

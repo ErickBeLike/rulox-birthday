@@ -1,0 +1,111 @@
+// Variables rápidas
+$lol-dark: #010a13;
+$lol-border: #3c3c41;
+$lol-gold: #c8aa6e;
+$lol-blue-msg: #1e2328;
+
+:host {
+  display: block;
+  position: absolute;
+  bottom: 0;
+  right: 230px; // 220px del sidebar + 10px de margen
+  z-index: 50; // Por encima de todo
+  font-family: "Spiegel", sans-serif;
+}
+
+.chat-window {
+  width: 280px;
+  height: 350px;
+  background: $lol-dark;
+  border: 1px solid $lol-gold;
+  border-bottom: none; // Se ve como "docked" abajo
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 0 20px rgba(0,0,0,0.8);
+  
+  // Animación de entrada
+  &.pop-in {
+    animation: slideUp 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  }
+}
+
+/* --- HEADER --- */
+.chat-header {
+  height: 35px;
+  background: linear-gradient(to right, #1e2328, #0a0a0a);
+  border-bottom: 1px solid $lol-border;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  cursor: pointer;
+
+  .user-info {
+    display: flex; align-items: center; gap: 8px;
+    .status-indicator { width: 8px; height: 8px; background: #00ff00; border-radius: 50%; box-shadow: 0 0 5px #00ff00;}
+    .username { color: #f0f0f0; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.5px; }
+  }
+
+  .window-controls span {
+    color: #a0a0a0; margin-left: 10px; font-weight: bold; cursor: pointer;
+    &:hover { color: #fff; }
+  }
+}
+
+/* --- BODY --- */
+.chat-body {
+  flex: 1;
+  background: rgba(10, 15, 20, 0.95);
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  // Barra de scroll fina
+  &::-webkit-scrollbar { width: 4px; }
+  &::-webkit-scrollbar-thumb { background: $lol-gold; border-radius: 2px; }
+
+  .message-wrapper {
+    max-width: 90%;
+    
+    &.received {
+      align-self: flex-start;
+      .msg-content { color: #ccc; }
+    }
+    
+    .msg-content {
+      display: inline-block;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      text-shadow: 1px 1px 0 #000;
+    }
+  }
+}
+
+/* --- FOOTER --- */
+.chat-footer {
+  height: 40px;
+  padding: 0px;
+  background: #0a0a0a;
+  border-top: 1px solid $lol-border;
+
+  input {
+    width: 92%;
+    height: 100%;
+    background: #1e2328;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 0 10px;
+    outline: none;
+    font-size: 0.8rem;
+    
+    &::placeholder { color: #555; font-style: italic; }
+  }
+}
+
+// Keyframes
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}

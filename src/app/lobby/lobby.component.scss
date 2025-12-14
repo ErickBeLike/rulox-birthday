@@ -1,0 +1,865 @@
+// COLORES OFICIALES LOL CLIENT
+$gold-primary: #c8aa6e;
+$gold-highlight: #f0e6d2;
+$gold-dark: #785a28;
+$blue-deep: #010a13;
+$blue-dark: #0a1428;
+$teal-accent: #0acbe6;
+$emerald: #000000;
+$emerald-glow: #00c3ff9f;
+$grey-text: #a09b8c;
+$grey-dark: #5b5a56;
+
+:host {
+    display: block;
+    width: 100%;
+    height: 900px;
+    overflow: hidden;
+    font-family: "Spiegel", "Arial Narrow", Arial, sans-serif;
+    user-select: none;
+    color: #f0f0f0;
+}
+
+.client-shell {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #0a1428 0%, #091428 50%, #0a323c 100%);
+}
+
+/* === TOP NAV === */
+.top-nav {
+    height: 50px;
+    background: linear-gradient(to bottom, #1e2328 0%, #1e2328 50%, #010a13 100%);
+    border-bottom: 1px solid $gold-primary;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    z-index: 100;
+
+    .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .lol-logo {
+        img {
+            height: 28px;
+            filter: brightness(0.9);
+        }
+    }
+
+    .party-btn {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        background: linear-gradient(to bottom, #1e2328, #0a0a0a);
+        border: 1px solid #5b5a56;
+        border-radius: 3px;
+        padding: 6px 12px;
+        cursor: pointer;
+        font-size: 0.75rem;
+        color: $gold-primary;
+        font-weight: 600;
+        letter-spacing: 1px;
+        
+        &:hover {
+            border-color: $gold-primary;
+        }
+    }
+
+    .nav-menu {
+        display: flex;
+        gap: 25px;
+        margin-left: 20px;
+        
+        a {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: $grey-text;
+            cursor: pointer;
+            padding: 16px 0;
+            letter-spacing: 1px;
+            transition: all 0.2s;
+            
+            &:hover {
+                color: #fff;
+            }
+            
+            &.active {
+                color: #fff;
+                border-bottom: 2px solid $gold-primary;
+            }
+        }
+    }
+
+    .nav-center {
+        .nav-icons {
+            display: flex;
+            gap: 15px;
+            
+            .nav-icon {
+                font-size: 1.1rem;
+                opacity: 0.7;
+                cursor: pointer;
+                
+                &:hover { opacity: 1; }
+            }
+        }
+    }
+
+    .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .currency {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.8rem;
+        
+        .rp-amount, .be-amount {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .rp-icon, .be-icon {
+            font-size: 0.9rem;
+        }
+        
+        .be-icon { margin-left: 12px; }
+    }
+
+    .profile-summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        
+        .mini-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid $gold-primary;
+        }
+        
+        .profile-info {
+            display: flex;
+            flex-direction: column;
+            
+            .my-name {
+                font-size: 0.8rem;
+                font-weight: 600;
+                color: #fff;
+            }
+            
+            .my-status {
+                font-size: 0.65rem;
+                color: $teal-accent;
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                
+                .status-dot {
+                    width: 6px;
+                    height: 6px;
+                    border-radius: 50%;
+                    
+                    &.online { background: $teal-accent; }
+                }
+            }
+        }
+    }
+}
+
+/* === MAIN LAYOUT === */
+.main-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    overflow: hidden;
+}
+
+/* === LOBBY STAGE === */
+.lobby-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: 
+        linear-gradient(to bottom, rgba(10, 20, 40, 0.7) 70%, transparent 100%),
+        url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Kindred_0.jpg') no-repeat center center;
+    background-size: cover;
+
+    .mode-bar {
+        padding: 12px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: linear-gradient(to right, rgba(0,0,0,0.6), transparent);
+        
+        .back-arrow {
+            width: 24px;
+            height: 24px;
+            border: 1px solid $grey-dark;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: $grey-text;
+            cursor: pointer;
+            
+            &:hover {
+                border-color: $gold-primary;
+                color: $gold-primary;
+            }
+        }
+        
+        .mode-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            
+            .mode-icon {
+                font-size: 1rem;
+            }
+            
+            .mode-text {
+                font-size: 0.85rem;
+                font-weight: 700;
+                color: #fff;
+                letter-spacing: 1px;
+            }
+            
+            .edit-icon {
+                font-size: 0.8rem;
+                opacity: 0.5;
+                cursor: pointer;
+            }
+        }
+    }
+}
+
+/* === BANNERS CONTAINER === */
+.banners-container {
+    flex: 1;
+    display: flex;
+    justify-content: center; /* CENTRADO HORIZONTAL */
+    align-items: center;     /* CENTRADO VERTICAL */
+    gap: 40px;               /* Espacio más fiel a la imagen */
+    padding: 0;              /* Quitamos el padding que lo movía */
+    margin-top: -60px;       /* Un pequeño ajuste para subirlo visualmente */
+    padding-left: 250px;
+}
+
+/* === BANNER WRAPPER === */
+.banner-wrapper {
+    width: 220px;
+    height: 420px;
+    position: relative;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8));
+    
+    // El segundo banner (BigDipper) más pequeño
+    &:not(.featured) {
+        width: 230px;
+        height: 370px;
+        opacity: 0.85;
+        transform: scale(0.9);
+    }
+    
+    // El primer banner (Tewtsmagewts) más grande y destacado
+    &.featured {
+        width: 240px;
+        height: 400px;
+        z-index: 10;
+    }
+
+    .banner-flag {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to bottom, 
+            rgba(15, 25, 40, 0.98) 0%, 
+            rgba(8, 15, 25, 0.99) 100%);
+        clip-path: polygon(0 0, 100% 0, 100% 85%, 50% 100%, 0 85%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 100px;
+        position: relative;
+        border: 2px solid #1e3a4a;
+        box-shadow: 
+            inset 0 0 30px rgba(255, 255, 255, 0.05),
+            0 0 40px rgba(0, 0, 0, 0.7);
+    }
+    
+    &.featured .banner-flag {
+        border-color: #c8aa6e;
+        box-shadow: 
+            0 0 30px rgba(0, 255, 163, 0.3),
+            0 0 50px rgba(10, 200, 230, 0.25),
+            inset 0 0 30px rgba(255, 255, 255, 0.05),
+            0 0 40px rgba(0, 0, 0, 0.7);
+    }
+    
+    &:not(.featured) .banner-flag {
+        border-color: #c8aa6e;
+        box-shadow: 
+            0 0 20px rgba(200, 170, 110, 0.2),
+            0 0 35px rgba(10, 200, 230, 0.12),
+            inset 0 0 30px rgba(255, 255, 255, 0.05),
+            0 0 40px rgba(0, 0, 0, 0.7);
+    }
+
+    /* Rank Armor - Emerald Wings */
+    .rank-armor {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 220px;
+        height: 200px;
+        z-index: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        .wings-img {
+            width: 100%;
+            height: auto;
+            filter: drop-shadow(0 0 15px $emerald-glow) 
+                    drop-shadow(0 0 30px rgba($emerald, 0.6))
+                    brightness(1.1)
+                    hue-rotate(-10deg);
+        }
+    }
+
+    .avatar-container {
+        position: relative;
+        z-index: 2;
+        margin-bottom: 20px;
+        
+        .avatar-border {
+            padding: 4px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            &.emerald {
+                background: linear-gradient(135deg, #00ffa3 0%, #50c878 50%, #00ffa3 100%);
+                box-shadow: 
+                    0 0 20px $emerald-glow,
+                    0 0 40px rgba($emerald, 0.4),
+                    inset 0 0 10px rgba(255, 255, 255, 0.3);
+            }
+            
+            &.gold {
+                background: linear-gradient(135deg, #c8aa6e 0%, #f0e6d2 50%, #c8aa6e 100%);
+                box-shadow: 
+                    0 0 20px rgba($gold-primary, 0.6),
+                    0 0 40px rgba($gold-primary, 0.3),
+                    inset 0 0 10px rgba(255, 255, 255, 0.3);
+            }
+        }
+        
+        .avatar-ring {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+    }
+
+    .summoner-text {
+        text-align: center;
+        z-index: 2;
+        margin-bottom: 30px;
+        
+        .s-name {
+            margin: 0;
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+        
+        .s-title {
+            margin: 6px 0 0;
+            font-size: 0.8rem;
+            color: #c8aa6e;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    .slots-row {
+        display: flex;
+        gap: 12px;
+        z-index: 2;
+        margin-bottom: 20px;
+        justify-content: center;
+        
+        .slot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(50, 50, 50, 0.8), rgba(20, 20, 20, 0.9));
+            border: 2px solid #5b5a56;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.6);
+            
+            &.filled img {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+            }
+            
+            &.rune img {
+                width: 32px;
+                height: 32px;
+                filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+            }
+        }
+    }
+
+    .extra-icons {
+        display: flex;
+        gap: 12px;
+        z-index: 2;
+        
+        .icon-slot {
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle at 30% 30%, rgba(50, 50, 50, 0.8), rgba(20, 20, 20, 0.9));
+            border: 1px solid #4a4a4a;
+            border-radius: 50%;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+        }
+    }
+}
+
+/* === INVITE SECTION === */
+.invite-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: -20px;
+    
+    .invite-tabs {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 10px;
+        
+        .tab {
+            background: none;
+            border: none;
+            color: $grey-text;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 5px 10px;
+            
+            &.active {
+                color: #fff;
+                border-bottom: 2px solid $gold-primary;
+            }
+            
+            &:hover:not(.active) {
+                color: #ccc;
+            }
+        }
+        
+        .dropdown-arrow {
+            color: $grey-text;
+            font-size: 0.6rem;
+        }
+    }
+    
+    .invite-content {
+        .add-player {
+            color: $teal-accent;
+            font-size: 0.8rem;
+            cursor: pointer;
+            
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+/* === BOTTOM BAR === */
+.bottom-bar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 15px 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+
+    .chat-section {
+        width: 350px;
+        
+        .chat-messages {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 8px;
+            margin-bottom: 5px;
+            max-height: 100px;
+            overflow-y: auto;
+            font-size: 0.75rem;
+            
+            .chat-msg {
+                margin-bottom: 10px;
+                
+                .chat-user {
+                    color: $grey-text;
+                    
+                    &.highlight {
+                        color: $gold-primary;
+                    }
+                    
+                    &.system {
+                        color: #666;
+                        font-style: italic;
+                    }
+                }
+            }
+        }
+        
+        .chat-entry {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid #333;
+            padding: 8px 12px;
+            font-size: 0.75rem;
+            
+            .placeholder {
+                color: #555;
+                
+                .key {
+                    background: #333;
+                    padding: 1px 5px;
+                    border-radius: 2px;
+                    font-size: 0.7rem;
+                }
+            }
+        }
+    }
+
+    /* Reemplaza todo el bloque .find-match-container en tu SCSS */
+.find-match-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+    padding-right: 150px;
+    padding-bottom: 40px;
+
+    // Botones laterales (X y opciones)
+    .close-btn, .match-options .option-icon {
+        width: 32px;
+        height: 32px;
+        background: linear-gradient(to bottom, #2c3e50, #1a252f);
+        border: 1px solid #4a6b8a;
+        border-radius: 50%;
+        color: #a0c5e8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        transition: all 0.2s;
+
+        &:hover {
+            border-color: $gold-primary;
+            color: $gold-highlight;
+            box-shadow: 0 0 15px rgba($gold-primary, 0.3);
+        }
+    }
+    
+    // EL BOTÓN CENTRAL HEXTECH
+    .hextech-btn {
+        // Quitamos el borde y fondo simple, ahora es complejo
+        border: none;
+        background: none;
+        position: relative;
+        height: 50px;
+        padding: 0 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 1;
+
+        // Texto del botón
+        font-family: "Beaufort for LOL", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+        color: #f0e6d2; // Color dorado claro
+        text-shadow: 0 0 5px rgba(200, 170, 110, 0.5);
+        transition: all 0.3s ease;
+        
+        // 1. El fondo central brillante
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: calc(100% - 20px);
+            height: 40px;
+            // Gradiente radial para el brillo central
+            background: radial-gradient(ellipse at center, rgba($teal-accent, 0.15) 0%, rgba($blue-deep, 0.8) 100%);
+            border: 1px solid rgba($teal-accent, 0.3);
+            border-radius: 4px;
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+
+        // 2. La estructura metálica exterior (la magia)
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            // Imagen del marco del botón (simulada con bordes y gradientes)
+            background: 
+                linear-gradient(to bottom, #463714 0%, #c8aa6e 50%, #463714 100%); // Marco dorado
+            // Forma compleja con clip-path
+            clip-path: polygon(
+                0 50%, 15px 0, calc(100% - 15px) 0, 100% 50%, // Parte superior
+                calc(100% - 15px) 100%, 15px 100%, 0 50%,     // Parte inferior
+                
+                // Recorte interno para que se vea el fondo
+                4px 50%, 17px 4px, calc(100% - 17px) 4px, calc(100% - 4px) 50%,
+                calc(100% - 17px) calc(100% - 4px), 17px calc(100% - 4px), 4px 50%
+            );
+            // Usamos mask-composite para invertir el clip y dejar solo el marco
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            z-index: -1;
+            box-shadow: 0 0 15px rgba(0,0,0,0.8);
+        }
+        
+        // Efecto HOVER
+        &:hover {
+            color: #fff;
+            text-shadow: 0 0 15px $gold-highlight, 0 0 5px $teal-accent;
+            
+            &::before {
+                background: radial-gradient(ellipse at center, rgba($teal-accent, 0.3) 0%, rgba($blue-deep, 0.9) 100%);
+                border-color: $teal-accent;
+                box-shadow: inset 0 0 20px rgba($teal-accent, 0.2);
+            }
+
+            &::after {
+                 background: linear-gradient(to bottom, #c8aa6e 0%, #f0e6d2 50%, #c8aa6e 100%); // Marco más brillante
+                 filter: drop-shadow(0 0 10px rgba($teal-accent, 0.6));
+            }
+        }
+        
+        &:active {
+            transform: scale(0.98);
+        }
+    }
+        
+        .match-options {
+            display: flex;
+            gap: 10px;
+            
+            .option-icon {
+                width: 32px;
+                height: 32px;
+                background: linear-gradient(to bottom, #1e2328, #0f1114);
+                border: 1px solid #5b5a56;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: $grey-text;
+                font-size: 0.9rem;
+                cursor: pointer;
+                
+                &:hover {
+                    border-color: $gold-primary;
+                }
+            }
+        }
+    }
+}
+
+/* === SOCIAL SIDEBAR === */
+.social-sidebar {
+    background: linear-gradient(to bottom, #010a13 0%, #0a0e13 100%);
+    border-left: 1px solid #1e2328;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    .social-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 15px;
+        border-bottom: 1px solid #1e2328;
+        
+        span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: $grey-text;
+            letter-spacing: 1px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            font-size: 0.9rem;
+            color: $grey-text;
+            cursor: pointer;
+        }
+    }
+
+    .friends-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 10px 0;
+        
+        &::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        &::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 2px;
+        }
+    }
+
+    .folder {
+        .folder-title {
+            font-size: 0.7rem;
+            color: $grey-text;
+            padding: 8px 15px;
+            font-weight: 600;
+        }
+    }
+
+    .friend-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 15px;
+        cursor: pointer;
+        transition: background 0.2s;
+        
+        &:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .f-avatar {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 50%;
+                border: 1px solid #333;
+            }
+            
+            .status-indicator {
+                position: absolute;
+                bottom: 0;
+                right: 0;
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                border: 1px solid #010a13;
+                
+                &.online { background: #00ff00; }
+                &.ingame { background: $teal-accent; }
+                &.away { background: #ffaa00; }
+                &.offline { background: #666; }
+            }
+        }
+        
+        .f-info {
+            display: flex;
+            flex-direction: column;
+            
+            .f-name {
+                font-size: 0.75rem;
+                font-weight: 600;
+                color: #ccc;
+            }
+            
+            .f-status {
+                font-size: 0.65rem;
+                
+                &.online { color: #00ff00; }
+                &.ingame { color: $teal-accent; }
+                &.away { color: #ffaa00; }
+                &.offline { color: #666; }
+            }
+        }
+        
+        &.offline {
+            opacity: 0.5;
+        }
+    }
+
+    .sidebar-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 15px;
+        border-top: 1px solid #1e2328;
+        background: #010a13;
+        
+        .footer-icons {
+            display: flex;
+            gap: 10px;
+            
+            .footer-icon {
+                font-size: 1rem;
+                opacity: 0.5;
+                cursor: pointer;
+                
+                &.active {
+                    opacity: 1;
+                }
+                
+                &:hover {
+                    opacity: 1;
+                }
+            }
+        }
+        
+        .version {
+            font-size: 0.65rem;
+            color: #555;
+        }
+    }
+}

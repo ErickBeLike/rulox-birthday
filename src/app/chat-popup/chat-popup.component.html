@@ -1,0 +1,26 @@
+<div class="chat-window" *ngIf="isOpen" [ngClass]="{'pop-in': isOpen}">
+  
+  <div class="chat-header">
+    <div class="user-info">
+      <div class="status-indicator"></div>
+      <span class="username">ElTitoErick1512</span>
+    </div>
+    <div class="window-controls">
+      <span class="minimize">_</span>
+      <span class="close" (click)="closeChat()">✕</span>
+    </div>
+  </div>
+
+  <div class="chat-body" #scrollMe>
+    <div class="message-wrapper" *ngFor="let msg of messages" 
+         [ngClass]="{'received': !msg.isMe, 'sent': msg.isMe}">
+      
+      <span class="msg-content">{{ msg.text }}</span>
+    </div>
+  </div>
+
+  <div class="chat-footer">
+    <input type="text" placeholder="Send a message..." disabled>
+  </div>
+
+</div>

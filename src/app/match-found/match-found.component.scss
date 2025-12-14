@@ -1,0 +1,302 @@
+// Variables de color LoL
+$lol-blue: #0acbe6;
+$lol-gold: #c8aa6e;
+$lol-dark: #010a13;
+
+:host {
+  display: block;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 9999;
+}
+
+.overlay-backdrop {
+  width: 100%; height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.match-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 700px;
+  transform: scale(0.9);
+  animation: popIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+}
+
+/* --- TEXTOS DEL HEADER --- */
+.header-section {
+  text-align: center;
+  margin-bottom: 30px;
+
+  .main-title {
+    font-family: "Beaufort for LOL", sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 15px $lol-blue, 0 0 5px $lol-blue;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .sub-title {
+    font-family: "Spiegel", sans-serif;
+    font-size: 0.9rem;
+    color: #a0a0a0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 600;
+  }
+}
+
+/* --- CÍRCULO PROGRESO GIGANTE --- */
+.circle-wrapper {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 40px;
+
+  // Imagen del regalo
+  .inner-icon {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1;
+
+    img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba($lol-gold, 0.5)) drop-shadow(0 0 15px $lol-blue);
+      animation: pulseGift 2s infinite ease-in-out;
+    }
+  }
+
+  // SVG
+  .progress-ring {
+    transform: rotate(-90deg);
+    filter: drop-shadow(0 0 30px $lol-blue);
+    z-index: 2;
+  }
+
+  // Círculo animado
+  .progress-ring__circle {
+    stroke-dasharray: 1760;
+    stroke-dashoffset: 1760;
+    animation: progressFill 10s linear forwards;
+    stroke-linecap: round;
+  }
+
+  /* ✨ ESTILOS DEL NUEVO TEXTO (AJUSTADO MÁS ABAJO) ✨ */
+  .found-text {
+    position: absolute;
+    // Posicionamiento preciso:
+    top: 350px; // <--- VALOR AUMENTADO PARA BAJARLO MÁS
+    left: 0;
+    right: 0;
+    margin: 0 auto; // Esto asegura el centrado horizontal perfecto
+    z-index: 15; // Encima de todo
+
+    // Estilos de texto
+    text-align: center;
+    font-family: "Beaufort for LOL", sans-serif;
+    font-size: 2rem;
+    font-weight: 800;
+    color: #f0e6d2;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    width: 70%; // Limitamos el ancho para que no toque los bordes del círculo
+
+    // Sombra y animación
+    text-shadow:
+      0 0 10px #c8aa6e,
+      0 2px 4px rgba(0,0,0,0.8);
+    animation: textPopIn 0.5s ease-out forwards;
+    opacity: 0;
+  }
+}
+
+/* --- BOTONES Y TIMER --- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  .accept-btn {
+    width: 220px;
+    padding: 15px 0;
+    background: linear-gradient(to bottom, #1e2328, #13171a);
+    border: 2px solid $lol-blue;
+    color: $lol-blue;
+    font-family: "Beaufort for LOL", sans-serif;
+    font-size: 1.3rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: all 0.2s;
+    box-shadow: 0 0 20px rgba($lol-blue, 0.3);
+    margin-bottom: 15px;
+    position: relative;
+    overflow: hidden;
+
+    &:hover {
+      background: $lol-blue;
+      color: #0a0a0a;
+      box-shadow: 0 0 40px $lol-blue;
+      text-shadow: none;
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .timer-text {
+    font-family: "Beaufort for LOL", sans-serif;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px #000;
+  }
+
+  .decline-btn {
+    background: none;
+    border: 2px solid #3c3c41;
+    color: #888;
+    padding: 8px 30px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+
+    &:hover {
+      border-color: #666;
+      color: #ccc;
+      background: rgba(255,255,255,0.05);
+    }
+  }
+}
+
+/* --- KEYFRAMES --- */
+@keyframes progressFill {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGift {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 30px rgba($lol-gold, 0.5)) drop-shadow(0 0 15px $lol-blue); }
+  50% { transform: scale(1.02); filter: drop-shadow(0 0 40px rgba($lol-gold, 0.7)) drop-shadow(0 0 20px $lol-blue); }
+}
+
+@keyframes textPopIn {
+  0% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.result-modal {
+    width: 500px;
+    animation: popIn 0.4s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
+    
+    // Contenedor con marco Hextech
+    .hextech-frame {
+        background: linear-gradient(to bottom, #1e2328, #0a0a0a);
+        border: 2px solid $lol-gold;
+        box-shadow: 0 0 30px rgba($lol-blue, 0.3), inset 0 0 20px rgba(0,0,0,0.5);
+        padding: 30px;
+        text-align: center;
+        position: relative;
+
+        // Decoración de esquinas (opcional, si quieres más detalle)
+        &::before { content: ''; position: absolute; top: -5px; left: -5px; width: 20px; height: 20px; border-top: 2px solid $lol-gold; border-left: 2px solid $lol-gold; }
+        &::after { content: ''; position: absolute; bottom: -5px; right: -5px; width: 20px; height: 20px; border-bottom: 2px solid $lol-gold; border-right: 2px solid $lol-gold; }
+    }
+
+    .modal-header {
+        display: flex; flex-direction: column; align-items: center; margin-bottom: 20px;
+        .header-icon { width: 60px; margin-bottom: 10px; filter: drop-shadow(0 0 10px $lol-blue); }
+        .warning-icon { font-size: 3rem; margin-bottom: 10px; }
+        
+        h2 {
+            font-family: "Beaufort for LOL", sans-serif;
+            color: $lol-gold;
+            font-size: 1.8rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba($lol-gold, 0.5);
+        }
+    }
+
+    .modal-body {
+        margin-bottom: 30px;
+        p {
+            font-family: "Spiegel", sans-serif;
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            white-space: pre-wrap; // Para que respete saltos de línea si los hubiera
+        }
+    }
+
+    .modal-footer {
+        .continue-btn {
+            background: linear-gradient(to bottom, #1e2328, #13171a);
+            border: 2px solid $lol-blue;
+            color: $lol-blue;
+            padding: 12px 40px;
+            font-family: "Beaufort for LOL", sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-transform: uppercase;
+            
+            &:hover {
+                background: $lol-blue;
+                color: #0a0a0a;
+                box-shadow: 0 0 25px $lol-blue;
+            }
+        }
+    }
+
+    // VARIACIÓN PARA EL MENSAJE TROLL (TIMEOUT)
+    &.is-timeout .hextech-frame {
+        border-color: #ff4444; // Borde rojo
+        box-shadow: 0 0 30px rgba(#ff4444, 0.3), inset 0 0 20px rgba(0,0,0,0.5);
+        
+        h2 { color: #ff4444; text-shadow: 0 0 10px rgba(#ff4444, 0.5); }
+        
+        .continue-btn {
+            border-color: #ff4444; color: #ff4444;
+            &:hover { background: #ff4444; color: #fff; box-shadow: 0 0 25px #ff4444; }
+        }
+    }
+}
